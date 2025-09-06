@@ -1,102 +1,40 @@
 // Japan Trip Website JavaScript
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener('DOMContentLoaded', async function() {
     // Initialize dark mode from localStorage
     initializeTheme();
 
-    // Sample itinerary data - you can customize this for your trip
-    const itineraryOverview = [
-        {
-            day: 'Day 1',
-            date: 'Wednesday, November 26, 2025',
-            location: 'Tokyo Arrival',
-            timeRange: '14:50 - 24:00',
-            highlights: [
-                'Haneda Airport arrival (14:50 JST)',
-                'First goshuin at Ebisu Shrine',
-                'Shibuya Scramble Crossing experience',
-                'A10 nightlife celebration'
-            ],
-            detailPage: 'pages/day1.html'
-        },
-        {
-            day: 'Day 2',
-            date: 'March 16, 2025',
-            location: 'Traditional Tokyo',
-            timeRange: '8:00 - 20:00',
-            highlights: [
-                'Senso-ji Temple morning visit',
-                'Asakusa district exploration',
-                'Tokyo National Museum',
-                'Ueno Park cherry blossoms'
-            ],
-            detailPage: 'pages/day2.html'
-        },
-        {
-            day: 'Day 3',
-            date: 'March 17, 2025',
-            location: 'Tokyo → Kyoto',
-            timeRange: '9:00 - 19:00',
-            highlights: [
-                'Shinkansen bullet train journey',
-                'Kiyomizu-dera Temple visit',
-                'Gion district walking tour',
-                'Traditional kaiseki dinner'
-            ],
-            detailPage: 'pages/day3.html'
-        },
-        {
-            day: 'Day 4',
-            date: 'March 18, 2025',
-            location: 'Kyoto Temples',
-            timeRange: '8:00 - 19:00',
-            highlights: [
-                'Fushimi Inari thousand torii gates',
-                'Arashiyama Bamboo Grove',
-                'Tenryu-ji Temple gardens',
-                'Pontocho Alley dinner'
-            ],
-            detailPage: 'pages/day4.html'
-        },
-        {
-            day: 'Day 5',
-            date: 'March 19, 2025',
-            location: 'Nara Day Trip',
-            timeRange: '9:00 - 18:00',
-            highlights: [
-                'Train journey to Nara',
-                'Todai-ji Temple and Great Buddha',
-                'Deer feeding in Nara Park',
-                'Kasuga Taisha Shrine visit'
-            ],
-            detailPage: 'pages/day5.html'
-        },
-        {
-            day: 'Day 6',
-            date: 'March 20, 2025',
-            location: 'Return to Tokyo',
-            timeRange: '8:00 - 21:00',
-            highlights: [
-                'Kyoto to Tokyo shinkansen',
-                'Harajuku and Shibuya shopping',
-                'Tokyo Skytree observation',
-                'Farewell dinner celebration'
-            ],
-            detailPage: 'pages/day6.html'
-        },
-        {
-            day: 'Day 7',
-            date: 'March 21, 2025',
-            location: 'Tokyo Departure',
-            timeRange: '8:00 - 15:00',
-            highlights: [
-                'Final breakfast and hotel checkout',
-                'Last-minute Ginza shopping',
-                'Airport transportation',
-                'Flight departure to home'
-            ],
-            detailPage: 'pages/day7.html'
+    // Load day data and render timeline if on main page
+    if (window.location.pathname.includes('index.html') || window.location.pathname.endsWith('/') || window.location.pathname.endsWith('/jtrip')) {
+        await initializeMainPage();
+    }
+
+    // Auto-render if on a day page
+    if (window.location.pathname.includes('day1.html')) {
+        await renderDetailedDay(1);
+    } else if (window.location.pathname.includes('day2.html')) {
+        await renderDetailedDay(2);
+    }
+    // Add more day checks as needed
+
+    async function initializeMainPage() {
+        try {
+            // Load available days (start with days 1 and 2)
+            await window.japanTripData.loadDays([1, 2]);
+            
+            // Get overview data and render timeline
+            const overviewData = window.japanTripData.getOverviewData();
+            if (overviewData.length > 0) {
+                renderItineraryTimeline(overviewData);
+            }
+        } catch (error) {
+            console.error('Failed to load day data:', error);
+            // Fallback to static data if needed
         }
-    ];
+    }
+
+    // Old embedded data has been moved to modular data files
+
+
 
     const itineraryData = [
         {
@@ -355,11 +293,11 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
-    function renderItineraryTimeline() {
+    function renderItineraryTimeline(overviewData) {
         const timelineContainer = document.querySelector('.itinerary-timeline');
         if (!timelineContainer) return;
         
-        itineraryOverview.forEach((day, index) => {
+        overviewData.forEach((day, index) => {
             const timelineItem = createTimelineItem(day, index + 1);
             timelineContainer.appendChild(timelineItem);
         });
@@ -682,4 +620,152 @@ document.addEventListener('DOMContentLoaded', function() {
             updateThemeButton(newTheme);
         }
     });
+
+    // Function to render detailed day page
+    window.renderDetailedDay = async function(dayNumber) {
+        try {
+            // Load the day data
+            const dayData = await window.japanTripData.loadDay(dayNumber);
+            if (!dayData) {
+                console.error(`No data found for day ${dayNumber}`);
+                return;
+            }
+
+            // Update page title
+            document.title = `${dayData.day} - ${dayData.location} | Japan Trip 2025`;
+
+            // Update day header
+            const dayTitle = document.querySelector('.day-title');
+            const dayDate = document.querySelector('.day-date');
+            if (dayTitle) dayTitle.textContent = `${dayData.day} - ${dayData.location}`;
+            if (dayDate) dayDate.textContent = dayData.date;
+
+            // Update weather info
+            const weatherSection = document.querySelector('.weather-info');
+            if (weatherSection) {
+                weatherSection.innerHTML = `
+                    <h3>🌤️ Expected Weather</h3>
+                    <p><strong>Temperature:</strong> ${dayData.weather.temp}</p>
+                    <p><strong>Conditions:</strong> ${dayData.weather.conditions}</p>
+                    <p><strong>What to pack:</strong> ${dayData.weather.packing}</p>
+                `;
+            }
+
+            // Update activities timeline
+            const timeline = document.querySelector('.activity-timeline');
+            if (timeline && dayData.activities) {
+                let activitiesHTML = '<h3>📅 Detailed Activity Schedule</h3>';
+                
+                dayData.activities.forEach(activity => {
+                    activitiesHTML += `
+                        <div class="detailed-activity">
+                            <div class="activity-header">
+                                <span class="activity-time">${activity.time}</span>
+                                <h4 class="activity-title">${activity.title}</h4>
+                            </div>
+                            <div class="activity-details">
+                                <div class="activity-description">
+                                    ${activity.details.map(detail => {
+                                        const parts = detail.split(':');
+                                        if (parts.length > 1) {
+                                            return `<p><strong>${parts[0]}:</strong> ${parts.slice(1).join(':').trim()}</p>`;
+                                        } else {
+                                            return `<p>${detail}</p>`;
+                                        }
+                                    }).join('')}
+                                </div>
+                                <div class="activity-resources">
+                                    <h5>📋 ${activity.title.includes('What to') ? activity.title.split('What to')[1] : 'What to Do'}</h5>
+                                    <ul>
+                                        ${activity.resources.map(resource => `<li>${resource}</li>`).join('')}
+                                    </ul>
+                                </div>
+                                ${activity.transportation ? `
+                                    <div class="transportation-info">
+                                        <h5>${activity.transportation.title}</h5>
+                                        <div class="transport-route">
+                                            ${activity.transportation.route.map((step, index) => `
+                                                <div class="route-step">
+                                                    <span class="route-icon">${step.icon}</span>
+                                                    <span>${step.step}</span>
+                                                </div>
+                                                ${index < activity.transportation.route.length - 1 ? '<div class="route-arrow">↓</div>' : ''}
+                                            `).join('')}
+                                        </div>
+                                        <p><strong>Duration:</strong> ${activity.transportation.duration}</p>
+                                        ${activity.transportation.cost ? `<p><strong>Cost:</strong> ${activity.transportation.cost}</p>` : ''}
+                                        ${activity.transportation.link ? `<p><strong>Route Link:</strong> <a href="${activity.transportation.link}" target="_blank">View Route</a></p>` : ''}
+                                    </div>
+                                ` : ''}
+                            </div>
+                        </div>
+                    `;
+                });
+                
+                timeline.innerHTML = activitiesHTML;
+            }
+
+            // Update links section
+            const linksSection = document.querySelector('.day-links');
+            if (linksSection && dayData.links) {
+                let linksHTML = `
+                    <h3>🔗 Essential Links for Today</h3>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; margin-top: 1rem;">
+                `;
+                
+                dayData.links.forEach(category => {
+                    linksHTML += `
+                        <div class="resource-card">
+                            <h4>${category.category}</h4>
+                            <ul class="links-list">
+                                ${category.links.map(link => 
+                                    link.url ? `<li><a href="${link.url}" target="_blank">${link.name}</a></li>` 
+                                            : `<li><strong>${link.name}</strong></li>`
+                                ).join('')}
+                            </ul>
+                        </div>
+                    `;
+                });
+                
+                linksHTML += '</div>';
+                linksSection.innerHTML = linksHTML;
+            }
+
+            // Update notes section
+            const notesSection = document.querySelector('.notes-section');
+            if (notesSection && dayData.notes) {
+                let notesHTML = `
+                    <h3>📝 Important Notes & Tips</h3>
+                    <ul style="list-style-type: disc; margin-left: 2rem;">
+                        ${dayData.notes.map(note => `<li><strong>${note}</strong></li>`).join('')}
+                        ${dayData.culturalTips ? `
+                            <li><strong>Cultural Tips:</strong>
+                                <ul style="margin-top: 0.5rem;">
+                                    ${dayData.culturalTips.map(tip => `<li>${tip}</li>`).join('')}
+                                </ul>
+                            </li>
+                        ` : ''}
+                    </ul>
+                `;
+                notesSection.innerHTML = notesHTML;
+            }
+
+            // Update photo opportunities
+            const photoSection = document.querySelector('.photo-preview');
+            if (photoSection && dayData.photoOps) {
+                let photoHTML = `
+                    <h3>📸 Photo Opportunities Today</h3>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 1rem;">
+                        ${dayData.photoOps.map(photo => `
+                            <div class="photo-placeholder" style="height: 150px; font-size: 2rem;">${photo.emoji}<br><small>${photo.title}</small></div>
+                        `).join('')}
+                    </div>
+                `;
+                photoSection.innerHTML = photoHTML;
+            }
+
+        } catch (error) {
+            console.error(`Failed to render day ${dayNumber}:`, error);
+        }
+    };
 });
