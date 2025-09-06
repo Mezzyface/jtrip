@@ -7,9 +7,9 @@
 
 :root {
     /* Light mode colors - Updated warm earth palette */
-    --bg-primary: #dec9b8;        /* Light warm beige */
+    --bg-primary: #dec9b8;        /* Ultra Very Light Beige */
     --bg-secondary: #ffffff;      /* Pure white for contrast */
-    --bg-tertiary: #f5f2ef;       /* Very light warm tone */
+    --bg-tertiary: #f0e7dc;       /* Even lighter beige blend */
     --text-primary: #59564c;      /* Dark warm brown */
     --text-secondary: #8a5a4a;    /* Medium brown */
     --text-tertiary: #a16f5d;     /* Light brown */
@@ -23,20 +23,20 @@
 }
 
 [data-theme="dark"] {
-    /* Dark mode colors - Adapted warm palette */
-    --bg-primary: #2a2722;        /* Very dark brown */
-    --bg-secondary: #3d362e;      /* Dark brown */
-    --bg-tertiary: #4a3f35;       /* Medium dark brown */
-    --text-primary: #dec9b8;      /* Light warm beige for text */
-    --text-secondary: #d6a184;    /* Golden beige */
-    --text-tertiary: #a16f5d;     /* Medium brown */
-    --accent-primary: #d39165;    /* Warm golden brown */
-    --accent-secondary: #d6a184;  /* Light golden brown */
-    --border-color: #8a5a4a;      /* Medium brown borders */
+    /* Dark mode colors - Darker Shiba Inu palette */
+    --bg-primary: #2d2a26;        /* Darker version of #59564c */
+    --bg-secondary: #3e3530;      /* Darker blend */
+    --bg-tertiary: #4a403a;       /* Darker version of #8a5a4a */
+    --text-primary: #dec9b8;      /* Ultra Very Light Beige for text */
+    --text-secondary: #d6a184;    /* Ultra Very Light Terra Cotta */
+    --text-tertiary: #a16f5d;     /* Light Rosewood */
+    --accent-primary: #d39165;    /* Very Light Mahogany */
+    --accent-secondary: #d6a184;  /* Ultra Very Light Terra Cotta */
+    --border-color: #8a5a4a;      /* Very Dark Desert Sand borders */
     --shadow: rgba(0,0,0,0.4);    /* Darker shadows for dark mode */
     --shadow-hover: rgba(0,0,0,0.6);
-    --gradient-start: #d39165;    /* Warm golden brown */
-    --gradient-end: #d6a184;      /* Light golden brown */
+    --gradient-start: #d39165;    /* Very Light Mahogany */
+    --gradient-end: #d6a184;      /* Ultra Very Light Terra Cotta */
 }
 
 body {
@@ -620,22 +620,22 @@ section {
 }
 
 .resource-card a {
-    color: #2196f3;
+    color: var(--accent-primary);
     text-decoration: none;
     transition: color 0.3s ease;
 }
 
 .resource-card a:hover {
-    color: #0d47a1;
+    color: var(--text-secondary);
     text-decoration: underline;
 }
 
 [data-theme="dark"] .resource-card a {
-    color: #64b5f6;
+    color: var(--accent-secondary);
 }
 
 [data-theme="dark"] .resource-card a:hover {
-    color: #bbdefb;
+    color: var(--text-primary);
 }
 
 /* Gallery Section */
@@ -944,7 +944,7 @@ section {
 }
 
 .postcard-links a {
-    color: #2196f3;
+    color: var(--accent-primary);
     text-decoration: none;
     transition: color 0.3s ease;
 }

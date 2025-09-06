@@ -1,7 +1,7 @@
 // Day 1 Data - Tokyo Arrival
 // Wednesday, November 26, 2025
 
-const day1Data = {
+window.day1Data = {
     // Basic day information
     day: 'Day 1',
     date: 'Wednesday, November 26, 2025',
@@ -252,13 +252,6 @@ const day1Data = {
         { emoji: '🌃', title: 'Tokyo Nightlife' }
     ],
     
-    // Detail page reference
-    detailPage: 'pages/day1.html'
+    // Detail page reference (now using dynamic page)
+    detailPage: 'pages/day-detail.html?day=1'
 };
-
-// Export for use in other files
-if (typeof module !== 'undefined' && module.exports) {
-    module.exports = day1Data;
-} else {
-    window.day1Data = day1Data;
-}

@@ -1,11 +1,12 @@
 // Day 2 Data - Traditional Tokyo
 // March 16, 2025
 
-const day2Data = {
+window.day2Data = {
     // Basic day information
     day: 'Day 2',
     date: 'March 16, 2025',
     location: 'Traditional Tokyo',
+    timeRange: '8:00 - 20:00',
     timeRange: '8:00 - 20:00',
     
     // Weather information
@@ -100,13 +101,6 @@ const day2Data = {
         { emoji: '🍡', title: 'Street Food' }
     ],
     
-    // Detail page reference
-    detailPage: 'pages/day2.html'
+    // Detail page reference (now using dynamic page)
+    detailPage: 'pages/day-detail.html?day=2'
 };
-
-// Export for use in other files
-if (typeof module !== 'undefined' && module.exports) {
-    module.exports = day2Data;
-} else {
-    window.day2Data = day2Data;
-}

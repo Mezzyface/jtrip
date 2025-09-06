@@ -311,12 +311,12 @@ document.addEventListener('DOMContentLoaded', async function() {
             <div class="timeline-content">
                 <div class="timeline-day">${dayData.day}</div>
                 <div class="timeline-date">${dayData.date}</div>
-                <div class="timeline-time">${dayData.timeRange}</div>
+                <div class="timeline-time">${dayData.timeRange || 'Full Day'}</div>
                 <div class="timeline-location">${dayData.location}</div>
                 <ul class="timeline-highlights">
                     ${dayData.highlights.map(highlight => `<li>${highlight}</li>`).join('')}
                 </ul>
-                <a href="${dayData.detailPage}" class="view-details-btn">View Detailed Itinerary</a>
+                <a href="pages/day-detail.html?day=${dayNumber}" class="view-details-btn">View Detailed Itinerary</a>
             </div>
             <div class="timeline-marker">${dayNumber}</div>
         `;

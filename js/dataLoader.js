@@ -16,8 +16,12 @@ class JapanTripDataLoader {
         }
 
         try {
+            // Determine the correct path based on current location
+            const isInPagesDir = window.location.pathname.includes('/pages/');
+            const basePath = isInPagesDir ? '../js/data' : 'js/data';
+            
             // Load the day data file
-            await this.loadScript(`js/data/${dayKey}.js`);
+            await this.loadScript(`${basePath}/${dayKey}.js`);
             
             // Get the data from the global variable
             const data = window[`${dayKey}Data`];
