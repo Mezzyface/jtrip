@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Japan Trip 2025</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="main-header">
+        <div class="container">
+            <h1 class="site-title">🇯🇵 Japan Adventure 2025</h1>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="#home" class="nav-link active">Home</a></li>
+                    <li><a href="#itinerary" class="nav-link">Itinerary</a></li>
+                    <li><a href="#resources" class="nav-link">Resources</a></li>
+                    <li><a href="#gallery" class="nav-link">Gallery</a></li>
+                    <li><a href="#postcards" class="nav-link">Postcards</a></li>
+                </ul>
+                <button class="theme-toggle" onclick="toggleTheme()">
+                    <span id="theme-icon">🌙</span>
+                    <span id="theme-text">Dark</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <!-- Home Section -->
+        <section id="home" class="hero-section">
+            <div class="container">
+                <div class="hero-content">
+                    <h2>Welcome to Your Japan Trip Planner</h2>
+                    <p>Everything you need for an amazing journey through Japan - from daily itineraries to essential links and memories to be made!</p>
+                    <div class="trip-stats">
+                        <div class="stat">
+                            <span class="stat-number">7</span>
+                            <span class="stat-label">Days</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">3</span>
+                            <span class="stat-label">Cities</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">∞</span>
+                            <span class="stat-label">Memories</span>
+                        </div>
+                    </div>
+                    <div style="margin-top: 2rem;">
+                        <a href="pages/postcards.html" style="background: rgba(255,255,255,0.2); color: white; padding: 0.8rem 1.5rem; border-radius: 25px; text-decoration: none; font-weight: 500; transition: all 0.3s ease;" 
+                           onmouseover="this.style.background='rgba(255,255,255,0.3)'" 
+                           onmouseout="this.style.background='rgba(255,255,255,0.2)'">
+                            📮 View Postcard Styles
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Itinerary Section -->
+        <section id="itinerary" class="itinerary-section">
+            <div class="container">
+                <h2 class="section-title">Daily Itinerary Overview</h2>
+                <p style="text-align: center; color: var(--text-secondary); margin-bottom: 3rem;">High-level view of your Japan adventure</p>
+                
+                <!-- Timeline View -->
+                <div class="itinerary-timeline">
+                    <!-- Timeline items will be generated here -->
+                </div>
+                
+                <!-- Quick Stats -->
+                <div class="itinerary-stats">
+                    <div class="stat-card">
+                        <span class="stat-icon">🏛️</span>
+                        <span class="stat-number">12</span>
+                        <span class="stat-label">Temples & Shrines</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-icon">🍜</span>
+                        <span class="stat-number">15</span>
+                        <span class="stat-label">Food Experiences</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-icon">🚄</span>
+                        <span class="stat-number">8</span>
+                        <span class="stat-label">Train Journeys</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-icon">📸</span>
+                        <span class="stat-number">∞</span>
+                        <span class="stat-label">Photo Spots</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Resources Section -->
+        <section id="resources" class="resources-section">
+            <div class="container">
+                <h2 class="section-title">Essential Resources</h2>
+                <div class="resources-grid">
+                    <div class="resource-card">
+                        <h3>🎫 Reservations</h3>
+                        <ul id="reservations-list">
+                            <li><a href="#" target="_blank">Hotel Reservations</a></li>
+                            <li><a href="#" target="_blank">JR Pass Information</a></li>
+                            <li><a href="#" target="_blank">Restaurant Bookings</a></li>
+                        </ul>
+                    </div>
+                    <div class="resource-card">
+                        <h3>🗺️ Maps & Navigation</h3>
+                        <ul id="maps-list">
+                            <li><a href="https://www.google.com/maps" target="_blank">Google Maps</a></li>
+                            <li><a href="https://hyperdia.com/en/" target="_blank">Hyperdia (Train Routes)</a></li>
+                            <li><a href="https://www.navitime.co.jp/en/" target="_blank">Navitime</a></li>
+                        </ul>
+                    </div>
+                    <div class="resource-card">
+                        <h3>📱 Useful Apps</h3>
+                        <ul id="apps-list">
+                            <li>Google Translate</li>
+                            <li>JR East App</li>
+                            <li>Tabelog (Restaurant Reviews)</li>
+                        </ul>
+                    </div>
+                    <div class="resource-card">
+                        <h3>🆘 Emergency Info</h3>
+                        <ul id="emergency-list">
+                            <li>Emergency: 110 (Police), 119 (Fire/Medical)</li>
+                            <li><a href="#" target="_blank">Embassy Contact</a></li>
+                            <li><a href="#" target="_blank">Travel Insurance Info</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery Section -->
+        <section id="gallery" class="gallery-section">
+            <div class="container">
+                <h2 class="section-title">Places to Visit</h2>
+                <div class="gallery-grid" id="gallery-grid">
+                    <!-- Gallery items will be populated by JavaScript -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container">
+            <p>&copy; 2025 Japan Trip Planner. Safe travels! 🌸</p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

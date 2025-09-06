@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 1 - Tokyo Arrival | Japan Trip 2025</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        .day-detail {
+            background: linear-gradient(145deg, #fefdfb, #f8f6f3);
+            margin: 2rem 0;
+            padding: 3rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(89, 86, 76, 0.08);
+            border: 1px solid rgba(89, 86, 76, 0.05);
+        }
+        
+        [data-theme="dark"] .day-detail {
+            background: linear-gradient(145deg, #2a2722, #312e28);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(161, 111, 93, 0.1);
+        }
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #e91e63;
+            text-decoration: none;
+            font-weight: 500;
+            margin-bottom: 2rem;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            transition: background-color 0.3s ease;
+        }
+        .back-button:hover {
+            background-color: #f8f9fa;
+        }
+        .weather-info {
+            background: linear-gradient(135deg, #64b5f6, #42a5f5);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin: 2rem 0;
+        }
+        .notes-section {
+            background: linear-gradient(145deg, #f5f2ee, #ede8e2);
+            padding: 2rem;
+            border-radius: 10px;
+            margin: 2rem 0;
+            border-left: 4px solid #8a5a4a;
+        }
+        
+        [data-theme="dark"] .notes-section {
+            background: linear-gradient(145deg, #3a352f, #433d36);
+            border-left: 4px solid #d6a184;
+        }
+        .map-embed {
+            width: 100%;
+            height: 400px;
+            border: none;
+            border-radius: 10px;
+            margin: 2rem 0;
+        }
+        
+        /* Detailed Activity Styles */
+        .detailed-activity {
+            background: var(--bg-secondary);
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 15px var(--shadow);
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid rgba(89, 86, 76, 0.1);
+        }
+        
+        .detailed-activity:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px var(--shadow-hover);
+        }
+        
+        .activity-header {
+            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+            color: white;
+            padding: 1.5rem 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .activity-time {
+            background: rgba(255,255,255,0.2);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 1rem;
+            min-width: 80px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+        
+        .activity-title {
+            margin: 0;
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+        
+        .activity-details {
+            padding: 2rem;
+            background: linear-gradient(145deg, #faf9f7, #f5f3f0);
+        }
+        
+        [data-theme="dark"] .activity-details {
+            background: linear-gradient(145deg, #2d2a26, #34312b);
+        }
+        
+        .activity-description {
+            margin-bottom: 2rem;
+        }
+        
+        .activity-description p {
+            margin-bottom: 0.8rem;
+            color: var(--text-secondary);
+        }
+        
+        .activity-resources, .transportation-info {
+            background: var(--bg-tertiary);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .activity-resources h5, .transportation-info h5 {
+            color: var(--accent-primary);
+            margin-bottom: 1rem;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .activity-resources ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .activity-resources li {
+            margin-bottom: 0.6rem;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+        
+        .transport-route {
+            background: var(--bg-secondary);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+        }
+        
+        .route-step {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.8rem 0;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+        
+        .route-icon {
+            font-size: 1.2rem;
+            min-width: 30px;
+        }
+        
+        .route-arrow {
+            text-align: center;
+            color: var(--accent-primary);
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin: 0.5rem 0;
+        }
+    </style>
+</head>
+<body>
+    <header class="main-header">
+        <div class="container">
+            <h1 class="site-title">🇯🇵 Japan Adventure 2025</h1>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="../index.html" class="nav-link">← Back to Main</a></li>
+                </ul>
+                <button class="theme-toggle" onclick="toggleTheme()">
+                    <span id="theme-icon">🌙</span>
+                    <span id="theme-text">Dark</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            <a href="../index.html" class="back-button">← Back to Itinerary</a>
+            
+            <div class="day-detail">
+                <div class="day-header">
+                    <h1 class="day-title">Day 1 - Tokyo Arrival</h1>
+                    <span class="day-date">Wednesday, November 26, 2025</span>
+                </div>
+
+                <div class="weather-info">
+                    <h3>🌤️ Expected Weather</h3>
+                    <p><strong>Temperature:</strong> 50°F - 63°F (10°C - 17°C)</p>
+                    <p><strong>Conditions:</strong> Cool autumn weather</p>
+                    <p><strong>What to pack:</strong> Light jacket, comfortable walking shoes, layers for temperature changes</p>
+                </div>
+
+                <div class="activity-timeline">
+                    <h3>📅 Detailed Activity Schedule</h3>
+                    
+                    <div class="detailed-activity">
+                        <div class="activity-header">
+                            <span class="activity-time">14:50</span>
+                            <h4 class="activity-title">Arrive at Tokyo International (Haneda) Airport</h4>
+                        </div>
+                        <div class="activity-details">
+                            <div class="activity-description">
+                                <p><strong>Terminal:</strong> Haneda Airport (HND) Terminal 3</p>
+                                <p><strong>Process:</strong> Clear immigration, collect luggage, and go through customs</p>
+                                <p><strong>Time:</strong> 2:50pm JST - Allow 30-45 minutes for processing</p>
+                            </div>
+                            <div class="activity-resources">
+                                <h5>📋 Airport Tasks</h5>
+                                <ul>
+                                    <li>🛂 Complete immigration and customs</li>
+                                    <li>🎫 Pick up Suica/Pasmo card for easy train travel</li>
+                                    <li>💰 Withdraw cash from ATM if needed</li>
+                                    <li>🛍️ Shopping List: Suitcase, Sling bag, Shopping Bag, Toiletries, Water Bottle</li>
+                                </ul>
+                            </div>
+                            <div class="transportation-info">
+                                <h5>🚇 Next: Airport to Ebisu Station</h5>
+                                <div class="transport-route">
+                                    <div class="route-step">
+                                        <span class="route-icon">✈️</span>
+                                        <span>Haneda Airport Terminal 3</span>
+                                    </div>
+                                    <div class="route-arrow">↓</div>
+                                    <div class="route-step">
+                                        <span class="route-icon">🚅</span>
+                                        <span>Keikyu Line to Shinagawa</span>
+                                    </div>
+                                    <div class="route-arrow">↓</div>
+                                    <div class="route-step">
+                                        <span class="route-icon">🚇</span>
+                                        <span>JR Yamanote Line to Ebisu</span>
+                                    </div>
+                                </div>
+                                <p><strong>Total Travel Time:</strong> 45-55 minutes</p>
+                                <p><strong>Cost:</strong> ~¥510</p>
+                                <p><strong>Route Link:</strong> <a href="https://japantravel.navitime.com/en/area/jp/route/result/?start=%7B%27lat%27%3A35.544982%2C%27lon%27%3A139.769184%2C%27spot%27%3A%2702301-1404578%27%7D&goal=00002025&start_name=Haneda%20Airport%20Terminal%203&goal_name=Ebisu(Tokyo)&cid=&from=route_top_search_box&date_time=2025-11-26T15%3A50&ferry=false&taxi=false" target="_blank">View Route</a></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="detailed-activity">
+                        <div class="activity-header">
+                            <span class="activity-time">Before 17:00</span>
+                            <h4 class="activity-title">Visit Ebisu Shrine - First Goshuin Experience</h4>
+                        </div>
+                        <div class="activity-details">
+                            <div class="activity-description">
+                                <p><strong>Purpose:</strong> Purchase Goshuincho (stamp book) and receive your first goshuin</p>
+                                <p><strong>Cultural Significance:</strong> Start your spiritual journey in Japan</p>
+                                <p><strong>Cost:</strong> Goshuincho ~¥2,500, Goshuin ~¥500</p>
+                            </div>
+                            <div class="activity-resources">
+                                <h5>📋 What to Do</h5>
+                                <ul>
+                                    <li>🏛️ Visit <a href="https://maps.app.goo.gl/6bjWpLGNd6te9iqE8" target="_blank">Ebisu Shrine</a></li>
+                                    <li>� Stop at <a href="https://maps.app.goo.gl/GsJNyLmWwg3JBntX9" target="_blank">Shrine Store</a></li>
+                                    <li>� Purchase your Goshuincho (stamp book)</li>
+                                    <li>�️ Receive your first goshuin stamp</li>
+                                    <li>� Learn about <a href="https://jinjamemo.com/archives/ebisujinja.html" target="_blank">Ebisu Shrine</a></li>
+                                </ul>
+                            </div>
+                            <div class="transportation-info">
+                                <h5>🚇 Next: Ebisu to Shibuya</h5>
+                                <div class="transport-route">
+                                    <div class="route-step">
+                                        <span class="route-icon">🏛️</span>
+                                        <span>Ebisu Station</span>
+                                    </div>
+                                    <div class="route-arrow">↓</div>
+                                    <div class="route-step">
+                                        <span class="route-icon">�</span>
+                                        <span>JR Yamanote Line to Shibuya</span>
+                                    </div>
+                                </div>
+                                <p><strong>Duration:</strong> 6-10 minutes</p>
+                                <p><strong>Cost:</strong> ~¥150</p>
+                                <p><strong>Route Link:</strong> <a href="https://japantravel.navitime.com/en/area/jp/route/result/?start=00002025&goal=%7B%27lat%27%3A35.65949%2C%27lon%27%3A139.700451%2C%27spot%27%3A%2702301-pn0003123%27%7D&start_name=Ebisu(Tokyo)&goal_name=Shibuya%20Scramble%20Crossing&cid=&from=route_top_search_box&date_time=2025-11-26T17%3A50&ferry=false&taxi=false" target="_blank">View Route</a></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="detailed-activity">
+                        <div class="activity-header">
+                            <span class="activity-time">19:00</span>
+                            <h4 class="activity-title">Shibuya Scramble Crossing Experience</h4>
+                        </div>
+                        <div class="activity-details">
+                            <div class="activity-description">
+                                <p><strong>Location:</strong> World's busiest pedestrian crossing</p>
+                                <p><strong>Experience:</strong> Visit Starbucks on 2nd floor of Tsutaya for aerial view</p>
+                                <p><strong>Photo Op:</strong> Perfect for capturing iconic Tokyo moments</p>
+                            </div>
+                            <div class="activity-resources">
+                                <h5>📋 What to Do</h5>
+                                <ul>
+                                    <li>🚶‍♂️ Experience the famous Shibuya crossing</li>
+                                    <li>☕ Visit <a href="https://maps.app.goo.gl/3mX9Z8v3mU6y2b9K8" target="_blank">Tsutaya Starbucks</a> (2nd floor)</li>
+                                    <li>📸 Take photos from aerial viewpoint</li>
+                                    <li>🏙️ Enjoy the Tokyo cityscape</li>
+                                    <li>🎥 Capture the crossing from above</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="detailed-activity">
+                        <div class="activity-header">
+                            <span class="activity-time">20:00</span>
+                            <h4 class="activity-title">Pokémon Center Shibuya</h4>
+                        </div>
+                        <div class="activity-details">
+                            <div class="activity-description">
+                                <p><strong>Location:</strong> 6th floor of PARCO building</p>
+                                <p><strong>Experience:</strong> Official Pokémon merchandise and exclusive items</p>
+                                <p><strong>Perfect for:</strong> Souvenirs and Japanese pop culture</p>
+                            </div>
+                            <div class="activity-resources">
+                                <h5>📋 What to Do</h5>
+                                <ul>
+                                    <li>🛒 Browse exclusive Japanese Pokémon merchandise</li>
+                                    <li>🎁 Pick up unique souvenirs</li>
+                                    <li>📱 Check out Japan-exclusive items</li>
+                                    <li>📍 <a href="https://maps.app.goo.gl/8mXG7bX4o7tX9m3K8" target="_blank">Pokémon Center Shibuya</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="detailed-activity">
+                        <div class="activity-header">
+                            <span class="activity-time">21:00</span>
+                            <h4 class="activity-title">Dinner in Shibuya</h4>
+                        </div>
+                        <div class="activity-details">
+                            <div class="activity-description">
+                                <p><strong>Options:</strong> Explore side streets for authentic dining</p>
+                                <p><strong>Cuisine:</strong> Ramen, sushi, or department store food halls</p>
+                                <p><strong>Experience:</strong> First authentic Japanese meal</p>
+                            </div>
+                            <div class="activity-resources">
+                                <h5>📋 Dining Options</h5>
+                                <ul>
+                                    <li>🍜 Local ramen shops in side streets</li>
+                                    <li>🍣 Sushi restaurants</li>
+                                    <li>� Department store food halls (depachika)</li>
+                                    <li>🥘 Izakaya for traditional Japanese dining</li>
+                                    <li>� Budget: ¥2,000-4,000</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="detailed-activity">
+                        <div class="activity-header">
+                            <span class="activity-time">22:30</span>
+                            <h4 class="activity-title">🍻 A10 - Tokyo Nightlife Experience</h4>
+                        </div>
+                        <div class="activity-details">
+                            <div class="activity-description">
+                                <p><strong>Location:</strong> Roppongi area - Tokyo's famous nightlife district</p>
+                                <p><strong>Purpose:</strong> Celebrate your first night in Japan!</p>
+                                <p><strong>Duration:</strong> 2 hours of Tokyo nightlife experience</p>
+                            </div>
+                            <div class="activity-resources">
+                                <h5>� What to Expect</h5>
+                                <ul>
+                                    <li>🎉 Perfect way to celebrate arrival in Japan</li>
+                                    <li>🌃 Experience Tokyo's famous nightlife scene</li>
+                                    <li>🍻 International atmosphere in Roppongi</li>
+                                    <li>� <a href="https://www.google.com/maps/place/A10/@35.6469821,139.7062437,310m/data=!3m2!1e3!5s0x60188b413924f475:0x91d9e6d6f5115938!4m6!3m5!1s0x60188b8d0bbc998d:0xdbdb6eb72400c38f!8m2!3d35.6473325!4d139.7073511!16s%2Fg%2F11nnsh78xs?entry=ttu&g_ep=EgoyMDI1MDkwMi4wIKXMDSoASAFQAw%3D%3D" target="_blank">A10 Location</a></li>
+                                </ul>
+                            </div>
+                            <div class="transportation-info">
+                                <h5>� Shibuya → A10 (Roppongi)</h5>
+                                <div class="transport-route">
+                                    <div class="route-step">
+                                        <span class="route-icon">🚇</span>
+                                        <span>JR Yamanote Line to Shimbashi</span>
+                                    </div>
+                                    <div class="route-arrow">↓</div>
+                                    <div class="route-step">
+                                        <span class="route-icon">🚇</span>
+                                        <span>Tokyo Metro Ginza Line to Toranomon-Hills</span>
+                                    </div>
+                                    <div class="route-arrow">↓</div>
+                                    <div class="route-step">
+                                        <span class="route-icon">🚶‍♂️</span>
+                                        <span>5 minute walk to A10</span>
+                                    </div>
+                                </div>
+                                <p><strong>Total Travel Time:</strong> 25-30 minutes</p>
+                            </div>
+                        </div>
+                    </div>
+                    </div>
+
+                    <div class="detailed-activity">
+                        <div class="activity-header">
+                            <span class="activity-time">21:00</span>
+                            <h4 class="activity-title">First Dinner in Tokyo</h4>
+                        </div>
+                        <div class="activity-details">
+                            <div class="activity-description">
+                                <p><strong>Recommended:</strong> Ichiran Ramen (24-hour location in Shibuya)</p>
+                                <p><strong>Alternative:</strong> 7-Eleven for easy dinner (surprisingly high quality!)</p>
+                                <p><strong>Must-try:</strong> Onigiri, bento box, or authentic tonkotsu ramen</p>
+                            </div>
+                            <div class="activity-resources">
+                                <h5>📋 Dining Tips</h5>
+                                <ul>
+                                    <li>💰 Cash preferred (many places don't accept cards)</li>
+                                    <li>🎫 Ramen shops often use ticket machines</li>
+                                    <li>🙏 Say "Itadakimasu" before eating</li>
+                                    <li>🍜 Slurping noodles is encouraged!</li>
+                                    <li>🚰 Water is usually free</li>
+                                </ul>
+                            </div>
+                            <div class="transportation-info">
+                                <h5>🚶‍♀️ Getting There</h5>
+                                <p><strong>Ichiran Shibuya:</strong> 3-minute walk from hotel area</p>
+                                <p><strong>7-Eleven:</strong> Multiple locations within 2 blocks</p>
+                                <p><strong>Return:</strong> Easy walk back to hotel</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="day-links">
+                    <h3>🔗 Essential Links for Today</h3>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; margin-top: 1rem;">
+                        <div class="resource-card">
+                            <h4>✈️ Flight & Transportation</h4>
+                            <ul class="links-list">
+                                <li><a href="https://www.haneda-airport.jp/inter/en/" target="_blank">Haneda Airport Info</a></li>
+                                <li><a href="https://japantravel.navitime.com/en/" target="_blank">Navitime Route Planner</a></li>
+                                <li><a href="https://www.jreast.co.jp/e/" target="_blank">JR East (Train Info)</a></li>
+                                <li><a href="https://www.tokyometro.jp/en/" target="_blank">Tokyo Metro</a></li>
+                            </ul>
+                        </div>
+                        <div class="resource-card">
+                            <h4>🏨 Accommodation</h4>
+                            <ul class="links-list">
+                                <li><a href="https://www.airbnb.com/trips/v1/reservation-details/ro/RESERVATION2_CHECKIN/HMRDDYA2N4" target="_blank">HJ PLACE SHIBUYA Airbnb</a></li>
+                                <li><strong>Confirmation:</strong> HMRDDYA2N4</li>
+                                <li><a href="https://www.google.com/maps" target="_blank">Directions to Accommodation</a></li>
+                            </ul>
+                        </div>
+                        <div class="resource-card">
+                            <h4>�️ Cultural Sites</h4>
+                            <ul class="links-list">
+                                <li><a href="https://maps.app.goo.gl/6bjWpLGNd6te9iqE8" target="_blank">Ebisu Shrine</a></li>
+                                <li><a href="https://maps.app.goo.gl/GsJNyLmWwg3JBntX9" target="_blank">Shrine Store</a></li>
+                                <li><a href="https://jinjamemo.com/archives/ebisujinja.html" target="_blank">Ebisu Shrine Info</a></li>
+                                <li><a href="https://maps.app.goo.gl/3mX9Z8v3mU6y2b9K8" target="_blank">Tsutaya Starbucks</a></li>
+                            </ul>
+                        </div>
+                        <div class="resource-card">
+                            <h4>�️ Shopping & Nightlife</h4>
+                            <ul class="links-list">
+                                <li><a href="https://maps.app.goo.gl/8mXG7bX4o7tX9m3K8" target="_blank">Pokémon Center Shibuya</a></li>
+                                <li><a href="https://www.google.com/maps/place/A10/@35.6469821,139.7062437,310m/" target="_blank">A10 Roppongi</a></li>
+                                <li><a href="https://tabelog.com/en/" target="_blank">Tabelog (Restaurant Reviews)</a></li>
+                                <li>Google Translate (Download offline Japanese)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <iframe 
+                    class="map-embed"
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3240.827853914644!2d139.69874231525!3d35.658034980204034!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x60188b5692106ba9%3A0x5e7dc0e8e726b3c!2sShibuya%2C%20Tokyo%2C%20Japan!5e0!3m2!1sen!2sus!4v1635000000000"
+                    allowfullscreen="" 
+                    loading="lazy">
+                </iframe>
+
+                <div class="notes-section">
+                    <h3>📝 Important Notes & Tips</h3>
+                    <ul style="list-style-type: disc; margin-left: 2rem;">
+                        <li><strong>Budget:</strong> ¥5,000 - ¥10,000 (includes transport ¥660, Goshuincho ¥2,500, goshuin ¥500, meals, nightlife & activities)</li>
+                        <li><strong>Shopping List:</strong> Suitcase, Sling bag, Shopping Bag, Toiletries, Water Bottle</li>
+                        <li><strong>Cash:</strong> Pick up Suica/Pasmo card at airport for easy train travel</li>
+                        <li><strong>Goshuin Experience:</strong> Purchase Goshuincho (¥2,500) and receive first goshuin (¥500) at Ebisu Shrine</li>
+                        <li><strong>Transportation:</strong> Keikyu Airport Line to Shinagawa, then JR Yamanote Line to Ebisu (Total: ¥510, 45-55 minutes)</li>
+                        <li><strong>Emergency Numbers:</strong> Police: 110, Fire/Medical: 119</li>
+                        <li><strong>Arrival Time:</strong> 14:50 JST - Allow time for immigration and customs</li>
+                        <li><strong>Cultural Tips:</strong>
+                            <ul style="margin-top: 0.5rem;">
+                                <li>Bow slightly when thanking someone</li>
+                                <li>Remove shoes when entering traditional spaces</li>
+                                <li>Keep voices low on trains</li>
+                                <li>Have exact change ready for temples</li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="photo-preview">
+                    <h3>📸 Photo Opportunities Today</h3>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 1rem;">
+                        <div class="photo-placeholder" style="height: 150px; font-size: 2rem;">✈️<br><small>Haneda Airport Arrival</small></div>
+                        <div class="photo-placeholder" style="height: 150px; font-size: 2rem;">�️<br><small>First Goshuin</small></div>
+                        <div class="photo-placeholder" style="height: 150px; font-size: 2rem;">🚶‍♂️<br><small>Shibuya Crossing</small></div>
+                        <div class="photo-placeholder" style="height: 150px; font-size: 2rem;">🌃<br><small>Tokyo Nightlife</small></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container">
+            <p>&copy; 2025 Japan Trip Planner. Day 1 of 7 - You made it! 🎉</p>
+        </div>
+    </footer>
+
+    <script src="../js/script.js"></script>
+    <script>
+        // Dark mode functionality for individual pages
+        function initializeTheme() {
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            
+            if (savedTheme === 'dark' || (savedTheme === 'light' && prefersDark)) {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                updateThemeButton('dark');
+            } else {
+                document.documentElement.setAttribute('data-theme', 'light');
+                updateThemeButton('light');
+            }
+        }
+
+        function updateThemeButton(theme) {
+            const themeIcon = document.getElementById('theme-icon');
+            const themeText = document.getElementById('theme-text');
+            
+            if (themeIcon && themeText) {
+                if (theme === 'dark') {
+                    themeIcon.textContent = '☀️';
+                    themeText.textContent = 'Light';
+                } else {
+                    themeIcon.textContent = '🌙';
+                    themeText.textContent = 'Dark';
+                }
+            }
+        }
+
+        function toggleTheme() {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateThemeButton(newTheme);
+            
+            // Add a subtle animation effect
+            document.body.style.transition = 'background-color 0.3s ease, color 0.3s ease';
+            setTimeout(() => {
+                document.body.style.transition = '';
+            }, 300);
+        }
+
+        // Initialize theme on page load
+        document.addEventListener('DOMContentLoaded', initializeTheme);
+    </script>
+</body>
+</html>

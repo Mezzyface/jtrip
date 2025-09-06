@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Postcards | Japan Trip 2025</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        .postcard-showcase {
+            padding: 4rem 0;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+        .postcard-demo {
+            margin: 3rem 0;
+        }
+        .demo-title {
+            font-size: 1.5rem;
+            color: #333;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+        .demo-description {
+            text-align: center;
+            color: #666;
+            margin-bottom: 2rem;
+        }
+    </style>
+</head>
+<body>
+    <header class="main-header">
+        <div class="container">
+            <h1 class="site-title">🇯🇵 Travel Postcards</h1>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="../index.html" class="nav-link">← Back to Main</a></li>
+                </ul>
+                <button class="theme-toggle" onclick="toggleTheme()">
+                    <span id="theme-icon">🌙</span>
+                    <span id="theme-text">Dark</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <section class="hero-section" style="min-height: 300px;">
+            <div class="container">
+                <div class="hero-content">
+                    <h2>Digital Travel Postcards</h2>
+                    <p>Create beautiful memories from your Japan adventure with these interactive postcard styles</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="postcard-showcase">
+            <div class="container">
+                <div class="postcard-demo">
+                    <h3 class="demo-title">📮 Classic Travel Postcards</h3>
+                    <p class="demo-description">Traditional postcard layout with front image and back message area</p>
+                    
+                    <div class="postcard-grid">
+                        <!-- Classic postcard examples -->
+                        <div class="postcard">
+                            <div class="postcard-front">
+                                <div class="postcard-image">🏯</div>
+                                <div class="postcard-overlay">
+                                    <div class="postcard-title">Osaka Castle</div>
+                                    <div class="postcard-subtitle">Historic fortress in modern city</div>
+                                </div>
+                            </div>
+                            <div class="postcard-back">
+                                <div class="postcard-stamp">🏯</div>
+                                <div class="postcard-content">
+                                    <div class="postcard-left">
+                                        <div class="postcard-date">📅 March 18, 2025</div>
+                                        <div class="postcard-message">Dear Family,<br><br>Visited the magnificent Osaka Castle today! The cherry blossoms were in full bloom and the view from the top was incredible. The museum inside taught me so much about Japanese history. Tomorrow we're heading to the famous Dotonbori district for some amazing food!</div>
+                                    </div>
+                                    <div class="postcard-right">
+                                        <div class="postcard-address">
+                                            <h4>📍 Location</h4>
+                                            <p>Osaka Castle Park<br>Osaka, Japan</p>
+                                            <h4 style="margin-top: 1rem;">🔗 Useful Links</h4>
+                                            <ul class="postcard-links">
+                                                <li><a href="https://www.osakacastle.net/english/" target="_blank">Castle Official Site</a></li>
+                                                <li><a href="#" target="_blank">Photo Album</a></li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="postcard vintage">
+                            <div class="postcard-front">
+                                <div class="postcard-image">🎋</div>
+                                <div class="postcard-overlay">
+                                    <div class="postcard-title">Bamboo Forest</div>
+                                    <div class="postcard-subtitle">Mystical paths of Arashiyama</div>
+                                </div>
+                            </div>
+                            <div class="postcard-back">
+                                <div class="postcard-stamp">🎋</div>
+                                <div class="postcard-content">
+                                    <div class="postcard-left">
+                                        <div class="postcard-date">📅 March 19, 2025</div>
+                                        <div class="postcard-message">The bamboo grove in Arashiyama was like walking through a fairy tale! The way the light filtered through the towering bamboo created the most magical atmosphere. The sound of the wind rustling through the leaves was so peaceful and meditative.</div>
+                                    </div>
+                                    <div class="postcard-right">
+                                        <div class="postcard-address">
+                                            <h4>📍 Location</h4>
+                                            <p>Arashiyama Bamboo Grove<br>Kyoto, Japan</p>
+                                            <h4 style="margin-top: 1rem;">🔗 Planning Info</h4>
+                                            <ul class="postcard-links">
+                                                <li><a href="#" target="_blank">Best Photo Spots</a></li>
+                                                <li><a href="#" target="_blank">Nearby Temples</a></li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="postcard-demo">
+                    <h3 class="demo-title">📸 Photo Postcards</h3>
+                    <p class="demo-description">Instant photo style for quick memories and moments</p>
+                    
+                    <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 2rem; margin: 2rem 0;">
+                        <div class="postcard-photo">
+                            <div style="width: 100%; height: 200px; background: linear-gradient(45deg, #ff6b9d, #c44569); display: flex; align-items: center; justify-content: center; font-size: 3rem; color: white; border-radius: 5px;">
+                                🍣
+                            </div>
+                            <div class="postcard-photo-caption">
+                                First sushi experience at Tsukiji!<br>
+                                <small>Tokyo, March 16</small>
+                            </div>
+                        </div>
+
+                        <div class="postcard-photo" style="transform: rotate(3deg);">
+                            <div style="width: 100%; height: 200px; background: linear-gradient(45deg, #4ecdc4, #26a69a); display: flex; align-items: center; justify-content: center; font-size: 3rem; color: white; border-radius: 5px;">
+                                ⛩️
+                            </div>
+                            <div class="postcard-photo-caption">
+                                Morning prayers at Senso-ji Temple<br>
+                                <small>Asakusa, Tokyo</small>
+                            </div>
+                        </div>
+
+                        <div class="postcard-photo" style="transform: rotate(-1deg);">
+                            <div style="width: 100%; height: 200px; background: linear-gradient(45deg, #f093fb, #f5576c); display: flex; align-items: center; justify-content: center; font-size: 3rem; color: white; border-radius: 5px;">
+                                🌸
+                            </div>
+                            <div class="postcard-photo-caption">
+                                Cherry blossoms in full bloom!<br>
+                                <small>Ueno Park, Tokyo</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="postcard-demo">
+                    <h3 class="demo-title">💡 How to Use Postcards</h3>
+                    <div style="background: white; padding: 2rem; border-radius: 15px; margin: 2rem 0; box-shadow: 0 8px 30px rgba(0,0,0,0.1);">
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem;">
+                            <div>
+                                <h4 style="color: #e91e63; margin-bottom: 1rem;">📝 Daily Memories</h4>
+                                <p>Create a postcard for each day of your trip. Include highlights, favorite moments, and thoughts about your experiences.</p>
+                            </div>
+                            <div>
+                                <h4 style="color: #e91e63; margin-bottom: 1rem;">🔗 Quick Access</h4>
+                                <p>Add important links, reservations, and contact information to the postcard for easy reference during your trip.</p>
+                            </div>
+                            <div>
+                                <h4 style="color: #e91e63; margin-bottom: 1rem;">📸 Photo Integration</h4>
+                                <p>Replace emoji placeholders with your actual photos to create a personalized travel album.</p>
+                            </div>
+                            <div>
+                                <h4 style="color: #e91e63; margin-bottom: 1rem;">🎨 Customization</h4>
+                                <p>Modify colors, text, and layout to match your personal style and travel theme.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="postcard-demo">
+                    <h3 class="demo-title">🛠️ Customization Options</h3>
+                    <div style="background: #f8f9fa; padding: 2rem; border-radius: 15px; border-left: 5px solid #e91e63;">
+                        <h4>JavaScript Functions Available:</h4>
+                        <ul style="margin: 1rem 0 1rem 2rem; color: #555;">
+                            <li><code>JapanTrip.addPostcard(postcardData)</code> - Add a new postcard</li>
+                            <li><code>JapanTrip.addPhotoPostcard(imageSrc, caption, location)</code> - Add photo postcard</li>
+                            <li><code>JapanTrip.createPostcard(data)</code> - Create custom postcard element</li>
+                        </ul>
+                        
+                        <h4 style="margin-top: 2rem;">CSS Classes:</h4>
+                        <ul style="margin: 1rem 0 1rem 2rem; color: #555;">
+                            <li><code>.postcard</code> - Main postcard container</li>
+                            <li><code>.postcard.vintage</code> - Vintage style variation</li>
+                            <li><code>.postcard-photo</code> - Instant photo style</li>
+                            <li><code>.postcard-grid</code> - Grid layout for multiple postcards</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container">
+            <p>&copy; 2025 Japan Trip Planner. Create beautiful travel memories! 📮</p>
+        </div>
+    </footer>
+
+    <script>
+        // Dark mode functionality (copied from main script)
+        function initializeTheme() {
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            
+            if (savedTheme === 'dark' || (savedTheme === 'light' && prefersDark)) {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                updateThemeButton('dark');
+            } else {
+                document.documentElement.setAttribute('data-theme', 'light');
+                updateThemeButton('light');
+            }
+        }
+
+        function updateThemeButton(theme) {
+            const themeIcon = document.getElementById('theme-icon');
+            const themeText = document.getElementById('theme-text');
+            
+            if (themeIcon && themeText) {
+                if (theme === 'dark') {
+                    themeIcon.textContent = '☀️';
+                    themeText.textContent = 'Light';
+                } else {
+                    themeIcon.textContent = '🌙';
+                    themeText.textContent = 'Dark';
+                }
+            }
+        }
+
+        function toggleTheme() {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateThemeButton(newTheme);
+            
+            // Add a subtle animation effect
+            document.body.style.transition = 'background-color 0.3s ease, color 0.3s ease';
+            setTimeout(() => {
+                document.body.style.transition = '';
+            }, 300);
+        }
+
+        // Initialize theme on page load
+        document.addEventListener('DOMContentLoaded', initializeTheme);
+
+        // Add some interactive elements
+        document.querySelectorAll('.postcard').forEach(postcard => {
+            postcard.addEventListener('click', function() {
+                this.style.transform = this.style.transform.includes('scale') ? 
+                    this.style.transform.replace(/scale\([^)]+\)/, '') :
+                    this.style.transform + ' scale(1.02)';
+            });
+        });
+
+        // Random rotation for photo postcards
+        document.querySelectorAll('.postcard-photo').forEach((photo, index) => {
+            const rotations = [-3, 2, -1, 4, -2, 1];
+            photo.style.transform = `rotate(${rotations[index % rotations.length]}deg)`;
+            
+            photo.addEventListener('mouseenter', function() {
+                this.style.transform = 'rotate(0deg) scale(1.05)';
+            });
+            
+            photo.addEventListener('mouseleave', function() {
+                this.style.transform = `rotate(${rotations[index % rotations.length]}deg)`;
+            });
+        });
+    </script>
+</body>
+</html>
