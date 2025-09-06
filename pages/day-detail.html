@@ -318,6 +318,235 @@
         a:visited {
             color: var(--accent-secondary);
         }
+        
+        .day-description {
+            margin: 2rem 0;
+            text-align: center;
+            font-size: 1.1rem;
+            line-height: 1.5;
+            color: var(--text-secondary);
+        }
+        
+        /* Activity Block Styles */
+        .activity-block {
+            background: linear-gradient(135deg, #f0e7dc, #e8dac8);
+            border-radius: 12px;
+            padding: 2rem;
+            margin: 2rem 0;
+            border-left: 4px solid var(--accent-color);
+        }
+        
+        [data-theme="dark"] .activity-block {
+            background: linear-gradient(135deg, #4a403a, #3e3530);
+        }
+        
+        .block-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .block-header .activity-time {
+            background: var(--accent-color);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+        
+        .block-header .activity-title {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: var(--text-primary);
+        }
+        
+        .block-description {
+            font-style: italic;
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+        }
+        
+        .block-activities {
+            margin-top: 1.5rem;
+        }
+        
+        .block-activities h4 {
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+        }
+        
+        .block-sub-activity {
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            border-left: 3px solid var(--accent-secondary);
+        }
+        
+        [data-theme="dark"] .block-sub-activity {
+            background: rgba(0, 0, 0, 0.2);
+        }
+        
+        .block-sub-activity h5 {
+            color: var(--text-primary);
+            margin: 0 0 0.5rem 0;
+            font-size: 1.2rem;
+        }
+        
+        .sub-description {
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+        }
+        
+        .sub-details, .sub-resources {
+            margin: 1rem 0;
+        }
+        
+        .sub-detail-list {
+            margin: 0.5rem 0;
+            padding-left: 1.5rem;
+        }
+        
+        .sub-detail-list li {
+            margin: 0.3rem 0;
+            color: var(--text-secondary);
+        }
+        
+        /* New enhanced sub-activity styles */
+        .sub-activity-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .sub-activity-time {
+            background: var(--accent-primary);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        
+        .sub-location {
+            background: rgba(107, 142, 35, 0.1);
+            padding: 0.5rem;
+            border-radius: 5px;
+            margin: 0.5rem 0;
+            color: var(--text-primary);
+        }
+        
+        .sub-highlights {
+            margin: 1rem 0;
+        }
+        
+        .highlight-list {
+            margin: 0.5rem 0;
+            padding-left: 1.5rem;
+        }
+        
+        .highlight-list li {
+            margin: 0.3rem 0;
+            color: var(--accent-primary);
+        }
+        
+        .sub-details-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+        
+        .detail-item {
+            background: rgba(255, 255, 255, 0.3);
+            padding: 0.8rem;
+            border-radius: 5px;
+            border-left: 3px solid var(--accent-secondary);
+        }
+        
+        [data-theme="dark"] .detail-item {
+            background: rgba(0, 0, 0, 0.3);
+        }
+        
+        .sub-website {
+            margin-top: 1rem;
+        }
+        
+        .sub-website a {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--accent-primary);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border: 1px solid var(--accent-primary);
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .sub-website a:hover {
+            background: var(--accent-primary);
+            color: white;
+        }
+        
+        /* Enhanced reservations styles */
+        .reservations-category {
+            margin: 2rem 0;
+        }
+        
+        .reservations-category h3 {
+            color: var(--accent-primary);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+        
+        .reservations-grid {
+            display: grid;
+            gap: 1rem;
+        }
+        
+        .reservation-card {
+            background: linear-gradient(135deg, rgba(214, 161, 132, 0.1), rgba(89, 86, 76, 0.05));
+            border: 1px solid rgba(214, 161, 132, 0.2);
+            border-radius: 10px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        [data-theme="dark"] .reservation-card {
+            background: linear-gradient(135deg, rgba(214, 161, 132, 0.05), rgba(89, 86, 76, 0.1));
+            border: 1px solid rgba(214, 161, 132, 0.1);
+        }
+        
+        .reservation-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(214, 161, 132, 0.15);
+        }
+        
+        .reservation-card h4 {
+            color: var(--accent-primary);
+            margin: 0 0 1rem 0;
+            font-size: 1.2rem;
+        }
+        
+        .reservation-card p {
+            margin: 0.5rem 0;
+            color: var(--text-secondary);
+        }
+        
+        .reservation-card a {
+            color: var(--accent-primary);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .reservation-card a:hover {
+            text-decoration: underline;
+        }
     </style>
 </head>
 <body>
@@ -352,8 +581,8 @@
                             <span id="day-date" class="day-date"></span>
                             <span id="day-location" class="day-location"></span>
                         </div>
-                        <p id="day-description" class="day-description"></p>
                     </div>
+                    <p id="day-description" class="day-description"></p>
 
                     <div id="weather-section" class="weather-info" style="display: none;">
                         <h3>🌤️ Weather & Packing</h3>
@@ -429,7 +658,6 @@
 
                 // Update page title and header
                 document.getElementById('page-title').textContent = `${dayData.day} - ${dayData.location} | Japan Trip 2025`;
-                document.getElementById('header-title').textContent = `${dayData.day} - ${dayData.location}`;
                 
                 // Populate the page with data
                 populateDayDetails(dayData);
@@ -448,7 +676,6 @@
             // Basic day info
             document.getElementById('day-title').textContent = `${dayData.day} - ${dayData.location}`;
             document.getElementById('day-date').textContent = dayData.date;
-            document.getElementById('day-location').textContent = dayData.location;
             document.getElementById('day-description').textContent = dayData.description;
 
             // Weather info
@@ -479,15 +706,38 @@
                 reservationsContainer.innerHTML = '';
                 
                 dayData.reservations.forEach(reservation => {
-                    reservationsContainer.innerHTML += `
-                        <div class="reservation-card">
-                            <h4>${reservation.name}</h4>
-                            <p>${reservation.description}</p>
-                            ${reservation.confirmationCode ? `<p><strong>Confirmation:</strong> ${reservation.confirmationCode}</p>` : ''}
-                            ${reservation.location ? `<p><strong>Location:</strong> ${reservation.location}</p>` : ''}
-                            ${reservation.url ? `<p><a href="${reservation.url}" target="_blank">View Reservation</a></p>` : ''}
-                        </div>
-                    `;
+                    // Handle new reservations structure with categories
+                    if (reservation.category && reservation.items) {
+                        reservationsContainer.innerHTML += `
+                            <div class="reservations-category">
+                                <h3>${reservation.category}</h3>
+                                <div class="reservations-grid">
+                                    ${reservation.items.map(item => `
+                                        <div class="reservation-card">
+                                            <h4>${item.name}</h4>
+                                            ${item.time ? `<p><strong>⏰ Time:</strong> ${item.time}</p>` : ''}
+                                            ${item.location ? `<p><strong>📍 Location:</strong> ${item.location}</p>` : ''}
+                                            ${item.status ? `<p><strong>📋 Status:</strong> ${item.status}</p>` : ''}
+                                            ${item.confirmation ? `<p><strong>✅ Confirmation:</strong> ${item.confirmation}</p>` : ''}
+                                            ${item.notes ? `<p><strong>📝 Notes:</strong> ${item.notes}</p>` : ''}
+                                            ${item.url ? `<p><a href="${item.url}" target="_blank">🌐 View Details</a></p>` : ''}
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            </div>
+                        `;
+                    } else {
+                        // Handle old reservations structure (for backward compatibility)
+                        reservationsContainer.innerHTML += `
+                            <div class="reservation-card">
+                                <h4>${reservation.name}</h4>
+                                <p>${reservation.description}</p>
+                                ${reservation.confirmationCode ? `<p><strong>Confirmation:</strong> ${reservation.confirmationCode}</p>` : ''}
+                                ${reservation.location ? `<p><strong>Location:</strong> ${reservation.location}</p>` : ''}
+                                ${reservation.url ? `<p><a href="${reservation.url}" target="_blank">View Reservation</a></p>` : ''}
+                            </div>
+                        `;
+                    }
                 });
             }
 
@@ -540,6 +790,135 @@
         }
 
         function createActivityHTML(activity) {
+            // Handle new activity block structure (blockTitle, blockTime, activities array)
+            if (activity.blockTitle && activity.activities) {
+                return `
+                    <div class="activity-block">
+                        <div class="block-header">
+                            <div class="activity-time">${activity.blockTime}</div>
+                            <div class="activity-title">${activity.blockTitle}</div>
+                        </div>
+                        <div class="block-description">
+                            <p>${activity.blockDescription}</p>
+                        </div>
+                        
+                        <div class="block-activities">
+                            <h4>Activities in this Block:</h4>
+                            ${activity.activities.map(blockActivity => `
+                                <div class="block-sub-activity">
+                                    <div class="sub-activity-header">
+                                        <h5>${blockActivity.name}</h5>
+                                        <span class="sub-activity-time">${blockActivity.time}</span>
+                                    </div>
+                                    <p class="sub-description">${blockActivity.description}</p>
+                                    
+                                    ${blockActivity.location ? `
+                                        <div class="sub-location">
+                                            <strong>📍 Location:</strong> ${blockActivity.location}
+                                        </div>
+                                    ` : ''}
+                                    
+                                    ${blockActivity.highlights ? `
+                                        <div class="sub-highlights">
+                                            <strong>✨ Highlights:</strong>
+                                            <ul class="highlight-list">
+                                                ${blockActivity.highlights.map(highlight => `<li>${highlight}</li>`).join('')}
+                                            </ul>
+                                        </div>
+                                    ` : ''}
+                                    
+                                    <div class="sub-details-grid">
+                                        ${blockActivity.hours ? `
+                                            <div class="detail-item">
+                                                <strong>🕐 Hours:</strong> ${blockActivity.hours}
+                                            </div>
+                                        ` : ''}
+                                        ${blockActivity.price ? `
+                                            <div class="detail-item">
+                                                <strong>💴 Price:</strong> ${blockActivity.price}
+                                            </div>
+                                        ` : ''}
+                                        ${blockActivity.transport ? `
+                                            <div class="detail-item">
+                                                <strong>🚇 Transport:</strong> ${blockActivity.transport}
+                                            </div>
+                                        ` : ''}
+                                        ${blockActivity.reservations ? `
+                                            <div class="detail-item">
+                                                <strong>📋 Reservations:</strong> ${blockActivity.reservations}
+                                            </div>
+                                        ` : ''}
+                                    </div>
+                                    
+                                    ${blockActivity.website ? `
+                                        <div class="sub-website">
+                                            <a href="${blockActivity.website}" target="_blank">🌐 Official Website</a>
+                                        </div>
+                                    ` : ''}
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+            
+            // Handle old activity block structure (for backward compatibility)
+            if (activity.isBlock && activity.blockActivities) {
+                return `
+                    <div class="activity-block">
+                        <div class="block-header">
+                            <div class="activity-time">${activity.time}</div>
+                            <div class="activity-title">${activity.title}</div>
+                        </div>
+                        <div class="block-description">
+                            <p>${activity.description}</p>
+                        </div>
+                        
+                        ${activity.details ? `
+                            <div class="activity-details">
+                                <div class="detail-section">
+                                    <h4>Block Details</h4>
+                                    <ul class="detail-list">
+                                        ${activity.details.map(detail => `<li>${detail}</li>`).join('')}
+                                    </ul>
+                                </div>
+                            </div>
+                        ` : ''}
+                        
+                        <div class="block-activities">
+                            <h4>Activities in this Block:</h4>
+                            ${activity.blockActivities.map(blockActivity => `
+                                <div class="block-sub-activity">
+                                    <h5>${blockActivity.title}</h5>
+                                    <p class="sub-description">${blockActivity.description}</p>
+                                    
+                                    ${blockActivity.details ? `
+                                        <div class="sub-details">
+                                            <strong>Details:</strong>
+                                            <ul class="sub-detail-list">
+                                                ${blockActivity.details.map(detail => `<li>${detail}</li>`).join('')}
+                                            </ul>
+                                        </div>
+                                    ` : ''}
+                                    
+                                    ${blockActivity.resources ? `
+                                        <div class="sub-resources">
+                                            <strong>Resources & Tips:</strong>
+                                            <div class="resources-grid">
+                                                ${blockActivity.resources.map(resource => `
+                                                    <div class="resource-item">${resource}</div>
+                                                `).join('')}
+                                            </div>
+                                        </div>
+                                    ` : ''}
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+            
+            // Handle regular single activities
             return `
                 <div class="detailed-activity">
                     <div class="activity-header">
