@@ -210,10 +210,8 @@ window.day1Data = {
     // Important notes and tips
     notes: [
         '✈️ Pick up Suica/Pasmo card at airport for easy train travel',
-        '� Budget: ¥5,000 - ¥10,000 (transport ¥660, Goshuincho ¥2,500, goshuin ¥500, meals, nightlife)',
-        '�️ Shopping List: Suitcase, Sling bag, Shopping Bag, Toiletries, Water Bottle',
+        '🛍️ Shopping List: Suitcase, Sling bag, Shopping Bag, Toiletries, Water Bottle',
         '⛩️ Ebisu Shrine closes early - visit before 17:00',
-        '� Transportation: Keikyu Airport Line to Shinagawa, then JR Yamanote Line to Ebisu (~¥510, 45-55 minutes)'
     ],
     
     // Cultural tips for the day
