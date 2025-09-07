@@ -5,13 +5,13 @@ window.day1Data = {
     // Basic day information
     day: 'Day 1',
     date: 'Wednesday, November 26, 2025',
-    location: 'Tokyo Arrival & Shibuya',
+    location: 'Tokyo',
     timeRange: '14:50 - 24:00',
     
     // Weather information
     weather: {
-        temp: '45°F - 58°F (7°C - 14°C)',
-        conditions: 'Clear autumn evening',
+        temp: '~50 - 63°F',
+        conditions: 'Clear autumn weather',
         packing: 'Light layers, comfortable shoes, jacket for evening'
     },
     
@@ -20,160 +20,169 @@ window.day1Data = {
         'International arrival at Haneda Airport',
         'First goshuin experience at Ebisu Shrine',
         'Shibuya Scramble Crossing',
-        'Food and Drinks until Bedtime'
+        'Food and Drinks until Bedtime',
     ],
     
     // Detailed description
-    description: 'Arrival day in Tokyo! Landing at Haneda Airport, traveling to Shibuya, starting your cultural journey with your first goshuin at Ebisu Shrine, experiencing the famous Shibuya crossing, and celebrating your first night in Japan with cocktails at Lost Bar and nightlife at A10.',
+    description: 'Arrival day in Tokyo! Landing at Haneda Airport, traveling to Shibuya, starting your cultural journey with your first goshuin at Ebisu Shrine, experiencing the famous Shibuya crossing, and celebrating your first night in Japan at A10 nightlife venue.',
     
     // Activity blocks for detailed timeline
     activities: [
-        // Arrival and first goshuin
         {
-            blockTitle: "Tokyo Arrival & First Goshuin",
-            blockTime: "14:50 - 18:30",
+            blockTitle: "Tokyo Arrival & Transportation",
+            blockTime: "14:50 - 16:30",
             blockType: "arrival",
-            blockDescription: "Arrive in Japan, travel to Tokyo, and begin your spiritual journey",
+            blockDescription: "Arrive at Haneda Airport and travel to Ebisu area",
             activities: [
                 {
                     name: 'Arrive at Tokyo International (Haneda) Airport',
                     type: 'arrival',
-                    time: '14:50',
+                    time: '14:50 (2:50pm JST)',
                     location: 'Haneda Airport (HND) Terminal 3',
-                    description: 'Clear immigration, collect luggage, and go through customs. Allow 30-45 minutes for processing.',
-                    highlights: ['International arrival', 'Immigration and customs clearance', 'First steps in Japan'],
+                    description: 'Clear immigration, collect luggage, and go through customs',
+                    highlights: ['International arrival', 'Immigration processing', 'Customs clearance'],
                     hours: 'Flight arrival at 14:50 JST',
-                    website: 'https://www.haneda-airport.jp/en/',
-                    price: 'No additional cost',
-                    reservations: 'Flight arrival - no reservation needed',
-                    transport: 'International flight arrival'
+                    reservations: 'Flight arrival',
+                    transport: 'International flight'
                 },
                 {
-                    name: 'Travel from Haneda to Ebisu',
+                    name: 'Airport to Ebisu Station via Train',
                     type: 'transit',
-                    time: '-',
+                    time: 'After arrival processing',
                     location: 'Haneda Airport → Ebisu Station',
-                    description: 'Take Keikyu Line to Shinagawa, then JR Yamanote Line to Ebisu. Get Suica/Pasmo card for easy travel.',
-                    highlights: ['First Tokyo train experience', 'IC card setup', 'Urban Tokyo arrival'],
-                    hours: 'Keikyu and JR lines operate frequently',
-                    website: 'https://www.keikyu.co.jp/english/',
-                    price: '¥450 total (Haneda to Ebisu)',
-                    reservations: 'None required',
-                    transport: 'Keikyu Line + JR Yamanote Line'
-                },
-                {
-                    name: 'Hotel Check-in & Refresh',
-                    type: 'logistics',
-                    time: '-',
-                    location: 'Hotel near Ebisu Station',
-                    description: 'Check into hotel, drop off luggage, and prepare for evening activities.',
-                    highlights: ['Hotel check-in', 'Luggage drop-off', 'Refresh and prepare'],
-                    hours: 'Hotel check-in typically starts at 15:00',
-                    website: 'Hotel-specific',
-                    price: 'Accommodation cost (pre-paid)',
-                    reservations: 'Hotel reservation confirmed',
-                    transport: 'Walking distance from Ebisu Station'
-                },
-                {
-                    name: 'Ebisu Shrine - First Goshuin Experience',
-                    type: 'shrine',
-                    time: 'Before 17:00',
-                    location: 'Ebisu Shrine, Tokyo',
-                    description: 'Purchase Goshuincho (stamp book) and receive your first goshuin. Start your spiritual journey in Japan.',
-                    highlights: ['First goshuin collection', 'Purchase goshuincho book', 'Cultural introduction'],
-                    hours: 'Typically open until 17:00-18:00',
-                    website: 'https://jinjamemo.com/archives/ebisujinja.html',
-                    price: 'Goshuincho ~¥2,500, Goshuin ~¥500',
-                    reservations: 'None required',
-                    transport: 'Walking distance from Ebisu Station'
+                    description: 'Take Keikyu Line to Shinagawa, then JR Yamanote Line to Ebisu. Pick up Suica/Pasmo card.',
+                    highlights: ['First Tokyo train ride', 'IC card setup', 'City center arrival'],
+                    hours: 'Frequent service',
+                    website: 'https://japantravel.navitime.com/en/area/jp/route/result/?start=%7B%27lat%27%3A35.544982%2C%27lon%27%3A139.769184%2C%27spot%27%3A%2702301-1404578%27%7D&goal=00002025&start_name=Haneda%20Airport%20Terminal%203&goal_name=Ebisu(Tokyo)&cid=&from=route_top_search_box&date_time=2025-11-26T15%3A50&ferry=false&taxi=false',
+                    price: '~¥510',
+                    transport: 'Keikyu Line + JR Yamanote Line (45-55 minutes)'
                 }
             ]
         },
-        
-        // Evening exploration and nightlife
         {
-            blockTitle: "Shibuya Evening & Nightlife Exploration",
-            blockTime: "19:00 - 24:00",
-            blockType: "exploration",
-            blockDescription: "Flexible exploration from Shibuya sightseeing to Tokyo nightlife - do these activities in any order as you feel like it!",
+            blockTitle: "First Goshuin Experience",
+            blockTime: "Before 17:00",
+            blockType: "cultural",
+            blockDescription: "Visit Ebisu Shrine for your first goshuin collection",
             activities: [
                 {
-                    name: 'Conbini (Convenience Store) Experience',
-                    type: 'cultural',
-                    time: 'Flexible timing within block',
-                    location: 'Any nearby conbini (7-Eleven, FamilyMart, Lawson)',
-                    description: 'Essential Japanese convenience store exploration and snack discovery.',
-                    highlights: ['Unique Japanese snacks', 'Onigiri rice balls', 'Special Kit-Kat flavors', 'IC card payment practice'],
-                    hours: 'Most conbini open 24/7',
-                    website: 'Multiple chains available',
-                    price: '¥500-1,500 for snacks and drinks',
+                    name: 'Ebisu Shrine Visit',
+                    type: 'shrine',
+                    time: 'Before 17:00 (5:00pm JST)',
+                    location: 'Ebisu Shrine, Tokyo',
+                    description: 'Visit Ebisu Shrine to purchase Goshuincho and receive first goshuin. Start your spiritual journey in Japan.',
+                    highlights: ['Purchase Goshuincho book', 'First goshuin stamp'],
+                    hours: 'Open until 17:00',
+                    website: 'https://jinjamemo.com/archives/ebisujinja.html',
+                    price: 'Goshuincho ~¥2,500, Goshuin ~¥500',
+                    transport: 'Walking distance from Ebisu Station',
+                    additionalLinks: [
+                        { name: 'Ebisu Shrine Location', url: 'https://maps.app.goo.gl/6bjWpLGNd6te9iqE8' },
+                        { name: 'Shrine Store', url: 'https://maps.app.goo.gl/GsJNyLmWwg3JBntX9' },
+                        { name: 'Shrine Information Site', url: 'https://jinjamemo.com/archives/ebisujinja.html' }
+                    ]
+                }
+            ]
+        },
+        {
+            blockTitle: "Shibuya Evening Experience",
+            blockTime: "19:00 - 21:00",
+            blockType: "sightseeing",
+            blockDescription: "Explore famous Shibuya crossing and Pokemon Center",
+            activities: [
+                {
+                    name: 'Travel to Shibuya',
+                    type: 'transit',
+                    time: 'Evening',
+                    location: 'Ebisu → Shibuya Scramble Crossing',
+                    description: 'Take JR Yamanote Line from Ebisu to Shibuya for the famous crossing experience.',
+                    highlights: ['Short train ride', 'Approach to famous crossing'],
+                    hours: 'Frequent service',
+                    website: 'https://japantravel.navitime.com/en/area/jp/route/result/?start=00002025&goal=%7B%27lat%27%3A35.65949%2C%27lon%27%3A139.700451%2C%27spot%27%3A%2702301-pn0003123%27%7D&start_name=Ebisu(Tokyo)&goal_name=Shibuya%20Scramble%20Crossing&cid=&from=route_top_search_box&date_time=2025-11-26T17%3A50&ferry=false&taxi=false',
+                    price: '~¥150',
                     reservations: 'None required',
-                    transport: 'Walking distance throughout Shibuya'
+                    transport: 'JR Yamanote Line (6-10 minutes)'
                 },
                 {
                     name: 'Shibuya Scramble Crossing Experience',
                     type: 'sightseeing',
-                    time: 'Flexible timing within block',
+                    time: 'Evening',
                     location: 'Shibuya Scramble Crossing + Tsutaya Starbucks',
-                    description: 'Experience world\'s busiest pedestrian crossing with aerial view from Starbucks on 2nd floor of Tsutaya.',
-                    highlights: ['Famous crossing experience', 'Aerial viewing from Starbucks', 'Iconic Tokyo moment', 'Perfect photo opportunity'],
+                    description: 'Visit Shibuya Scramble Crossing - visit Starbucks on 2nd floor of Tsutaya for aerial view.',
+                    highlights: ['Famous crossing experience', 'Aerial view from Starbucks'],
                     hours: 'Crossing 24/7, Starbucks typically 6:00-22:00',
-                    website: 'https://www.shibuya-sky.com/',
-                    price: 'Coffee purchase at Starbucks (~¥500)',
-                    reservations: 'None required',
+                    website: 'https://maps.app.goo.gl/Bcoov6egVv8EfmNs6',
+                    price: 'Starbucks coffee ~¥500',
                     transport: 'Central Shibuya location'
                 },
                 {
-                    name: 'Pokemon Center Shibuya Visit',
+                    name: 'Pokémon Center Shibuya Visit',
                     type: 'shopping',
-                    time: 'Flexible timing within block (before 21:00)',
-                    location: 'Pokemon Center Shibuya, Shibuya PARCO',
-                    description: 'Visit the iconic Pokemon Center for exclusive Japanese Pokemon merchandise and unique items not available elsewhere.',
-                    highlights: ['Exclusive Japanese Pokemon items', 'Limited edition merchandise', 'Shibuya-exclusive products', 'Japanese gaming culture'],
+                    location: 'Pokémon Center Shibuya (6th floor of PARCO)',
+                    description: 'Visit the iconic Pokemon Center for exclusive Japanese Pokemon merchandise and unique items.',
+                    highlights: ['Exclusive Japanese Pokemon items', 'Limited merchandise'],
                     hours: '10:00-21:00 daily',
-                    website: 'https://www.pokemon.co.jp/gp/pokecen/english/',
-                    price: 'Merchandise varies (¥500-5,000+)',
-                    reservations: 'None required',
-                    transport: 'Shibuya PARCO, walking distance from crossing'
+                    website: 'https://maps.app.goo.gl/13wqDSAFbMcbUYtJA',
+                    transport: 'Shibuya PARCO building'
                 },
+                {
+                    name: 'Lost Bar - Cocktail Experience (Optional)',
+                    type: 'nightlife',
+                    time: 'Evening',
+                    location: 'Lost Bar, Roppongi',
+                    description: 'Optional sophisticated cocktail bar experience in Tokyo\'s nightlife district. Excellent craft cocktails and atmosphere as an alternative to or complement to A10.',
+                    highlights: ['Craft cocktail experience'],
+                    hours: 'Sun 15:00-23:00, Mon-Tue 18:00-23:00, Wed-Sat 15:00-23:00',
+                    website: 'https://maps.app.goo.gl/jFZAdts18N9R97YQ7',
+                    price: '¥1,500-2,500 per cocktail',
+                    transport: 'Travel from Shibuya to Roppongi via JR/Metro',
+                    notes: 'Can be visited as part of evening exploration or as alternative to A10'
+                }
+            ]
+        },
+        {
+            blockTitle: "Dinner & Nightlife",
+            blockTime: "21:00 - 24:00+",
+            blockType: "dining",
+            blockDescription: "Shibuya dinner followed by Tokyo nightlife at A10",
+            activities: [
                 {
                     name: 'Dinner in Shibuya',
                     type: 'dining',
-                    time: 'Flexible timing within block',
+                    time: '21:00',
                     location: 'Shibuya restaurant district',
-                    description: 'Enjoy your first proper Japanese meal. Many options from conveyor belt sushi to traditional izakaya.',
-                    highlights: ['First Tokyo dinner', 'Japanese cuisine exploration', 'Local dining experience'],
+                    description: 'Dinner in Shibuya - explore side streets for ramen, sushi, or department store food halls',
+                    highlights: ['First Tokyo dinner', 'Local cuisine', 'Shibuya food scene'],
                     hours: 'Most restaurants open until 22:00-23:00',
-                    website: 'Various restaurant options',
-                    price: '¥2,000-4,000 for quality dinner',
-                    reservations: 'Walk-in friendly options available',
+                    website: 'Various options available',
+                    price: 'Varies by restaurant',
+                    reservations: 'Walk-in friendly',
                     transport: 'Throughout Shibuya district'
                 },
                 {
-                    name: 'Lost Bar - Cocktail Experience',
-                    type: 'nightlife',
-                    time: 'Flexible timing within block (check hours)',
-                    location: 'Lost Bar, Roppongi',
-                    description: 'Sophisticated cocktail bar experience in Tokyo\'s nightlife district. Excellent craft cocktails and atmosphere.',
-                    highlights: ['Craft cocktail experience', 'Tokyo nightlife introduction', 'Sophisticated atmosphere'],
-                    hours: 'Sun 15:00-23:00, Mon-Tue 18:00-23:00, Wed-Sat 15:00-23:00',
-                    website: 'Lost Bar Roppongi',
-                    price: '¥1,500-2,500 per cocktail',
-                    reservations: 'Recommended for larger groups',
-                    transport: 'Travel from Shibuya to Roppongi via JR/Metro'
+                    name: 'Travel to A10 (Roppongi)',
+                    type: 'transit',
+                    time: 'After dinner',
+                    location: 'Shibuya → Roppongi (A10)',
+                    description: 'Take JR Yamanote Line to Shimbashi, then Tokyo Metro Ginza Line to Toranomon-Hills, then 5-minute walk.',
+                    highlights: ['Journey to nightlife district', 'Roppongi approach'],
+                    hours: 'Late night service available',
+                    website: 'https://www.google.com/maps/place/A10/@35.6469821,139.7062437,310m/data=!3m2!1e3!5s0x60188b413924f475:0x91d9e6d6f5115938!4m6!3m5!1s0x60188b8d0bbc998d:0xdbdb6eb72400c38f!8m2!3d35.6473325!4d139.7073511!16s%2Fg%2F11nnsh78xs',
+                    price: 'Transit fare',
+                    reservations: 'None required',
+                    transport: 'JR Yamanote + Tokyo Metro (25-30 minutes)'
                 },
                 {
-                    name: 'A10 Nightclub Experience',
+                    name: 'A10 - Tokyo Nightlife Experience',
                     type: 'nightlife',
-                    time: 'Late night within block (22:00+)',
-                    location: 'A10 Club, Roppongi',
-                    description: 'Experience Tokyo\'s vibrant nightclub scene. International crowd and great music in Roppongi nightlife district.',
-                    highlights: ['Tokyo nightclub experience', 'International atmosphere', 'Late night celebration', 'First night in Japan celebration'],
-                    hours: 'Typically 22:00-05:00 (varies by night)',
-                    website: 'A10 Club Roppongi',
-                    price: '¥2,000-4,000 entrance + drinks',
-                    reservations: 'Check event schedule online',
-                    transport: 'Walking distance from Lost Bar in Roppongi'
+                    time: 'After dinner',
+                    location: 'A10, Roppongi, Tokyo',
+                    description: '🍻 Visit A10 - Tokyo nightlife experience in Roppongi area to celebrate your first night in Japan!',
+                    highlights: ['Tokyo nightlife scene', 'Speakeasy'],
+                    hours: 'Late night hours',
+                    website: 'https://www.google.com/maps/place/A10/@35.6469821,139.7062437,310m/data=!3m2!1e3!5s0x60188b413924f475:0x91d9e6d6f5115938!4m6!3m5!1s0x60188b8d0bbc998d:0xdbdb6eb72400c38f!8m2!3d35.6473325!4d139.7073511!16s%2Fg%2F11nnsh78xs?entry=ttu&g_ep=EgoyMDI1MDkwMi4wIKXMDSoASAFQAw%3D%3D',
+                    price: 'Cover charge + drinks',
+                    transport: '5-minute walk from Toranomon-Hills Station',
                 }
             ]
         }
@@ -182,64 +191,29 @@ window.day1Data = {
     // Reservations and bookings
     reservations: [
         {
-            category: '✈️ Flight & Accommodation',
+            category: '🏨 Accommodation',
             items: [
                 {
-                    name: 'International Flight Arrival',
-                    time: 'November 26, 2025 - 14:50 JST',
-                    location: 'Haneda Airport Terminal 3',
-                    status: 'Flight arrival confirmed',
-                    confirmation: 'Check airline confirmation',
-                    notes: 'Allow 45-60 minutes for immigration and customs'
-                },
-                {
-                    name: 'Tokyo Hotel Check-in',
-                    time: 'November 26, 2025 - After 15:00',
-                    location: 'Hotel near Ebisu Station',
-                    status: 'Accommodation confirmed',
-                    confirmation: 'Hotel reservation confirmation',
-                    notes: 'Early luggage storage available if arriving before check-in'
+                    name: 'HJ PLACE SHIBUYA Airbnb',
+                    time: 'November 26, 2025 - Check-in',
+                    location: 'Shibuya, Tokyo',
+                    status: 'Modern Tokyo accommodation in Shibuya district with easy access to train lines and city attractions',
+                    confirmation: 'HMRDDYA2N4',
+                    notes: 'Airbnb reservation confirmed',
+                    url: 'https://www.airbnb.com/trips/v1/reservation-details/ro/RESERVATION2_CHECKIN/HMRDDYA2N4'
                 }
             ]
         }
     ],
     
-    // Essential links organized by category
-    links: [
-        {
-            category: '🛫 Transportation & Arrival',
-            links: [
-                { name: 'Haneda Airport Guide', url: 'https://www.haneda-airport.jp/en/' },
-                { name: 'Keikyu Line Info', url: 'https://www.keikyu.co.jp/english/' },
-                { name: 'JR Yamanote Line Map', url: 'https://www.jreast.co.jp/e/routemaps/yamanote.html' }
-            ]
-        },
-        {
-            category: '⛩️ Shrines & Culture',
-            links: [
-                { name: 'Ebisu Shrine Info', url: 'https://jinjamemo.com/archives/ebisujinja.html' },
-                { name: 'Goshuin Guide', url: 'https://www.japan-guide.com/e/e2059.html' },
-                { name: 'Japanese Shrine Etiquette', url: 'https://www.japan-guide.com/e/e2059.html' }
-            ]
-        },
-        {
-            category: '🌃 Shibuya & Nightlife',
-            links: [
-                { name: 'Shibuya Crossing Info', url: 'https://www.shibuya-sky.com/' },
-                { name: 'Pokemon Center Shibuya', url: 'https://www.pokemon.co.jp/gp/pokecen/english/' },
-                { name: 'Roppongi Nightlife Guide', url: 'https://www.timeout.com/tokyo/nightlife/roppongi' }
-            ]
-        }
-    ],
     
     // Important notes and tips
     notes: [
-        '✈️ Allow 60+ minutes total for airport processing and train travel',
-        '💳 Get Suica/Pasmo IC card at Haneda for easy train travel',
-        '💴 Withdraw cash at airport - many places are cash-only',
-        '⛩️ Ebisu Shrine closes early - visit before 17:00-18:00',
-        '🕘 Lost Bar hours vary by day - check before going',
-        '🎌 Keep your goshuincho safe - it\'s sacred and personal'
+        '✈️ Pick up Suica/Pasmo card at airport for easy train travel',
+        '� Budget: ¥5,000 - ¥10,000 (transport ¥660, Goshuincho ¥2,500, goshuin ¥500, meals, nightlife)',
+        '�️ Shopping List: Suitcase, Sling bag, Shopping Bag, Toiletries, Water Bottle',
+        '⛩️ Ebisu Shrine closes early - visit before 17:00',
+        '� Transportation: Keikyu Airport Line to Shinagawa, then JR Yamanote Line to Ebisu (~¥510, 45-55 minutes)'
     ],
     
     // Cultural tips for the day
@@ -252,15 +226,6 @@ window.day1Data = {
         'Purify hands and mouth at shrine entrance fountains'
     ],
     
-    // Photo opportunities
-    photoOps: [
-        { emoji: '✈️', title: 'Haneda Airport Arrival' },
-        { emoji: '🏛️', title: 'First Goshuin at Ebisu Shrine' },
-        { emoji: '🚶‍♂️', title: 'Shibuya Scramble Crossing' },
-        { emoji: '☕', title: 'Starbucks Aerial View' },
-        { emoji: '🎮', title: 'Pokemon Center Shibuya' },
-        { emoji: '🌃', title: 'Tokyo Nightlife' }
-    ],
     
     // Detail page reference (now using dynamic page)
     detailPage: 'pages/day-detail.html?day=1'
